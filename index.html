@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI NLP— AI Legal Simplifier</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;800&family=IM+Fell+English:ital@0;1&family=Crimson+Text:ital,wght@0,400;0,600;1,400;1,600&family=Meera+Inimai&family=Catamaran:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="fog-layer"></div>
+  <canvas id="particles"></canvas>
+  <div id="magic-cursor"><div class="cursor-dot"></div><div class="cursor-ring"></div></div>
+
+  <!-- ══ LANGUAGE TOGGLE ══ -->
+  <div class="lang-toggle-wrap">
+    <button class="lang-toggle" id="langToggle" onclick="toggleLanguage()">
+      <span class="lang-toggle-inner">
+        <span class="lang-en">🇬🇧 English</span>
+        <span class="lang-ta">🇮🇳 தமிழ்</span>
+        <span class="lang-slider"></span>
+      </span>
+    </button>
+  </div>
+
+  <!-- ══ HEADER ══ -->
+  <header class="site-header">
+    <div class="bat bat-1">🦇</div>
+    <div class="bat bat-2">🦇</div>
+    <div class="bat bat-3">🦇</div>
+    <div class="candle c1">🕯️</div>
+    <div class="candle c2">🕯️</div>
+    <div class="candle c3">🕯️</div>
+    <div class="candle c4">🕯️</div>
+    <div class="candle c5">🕯️</div>
+    <div class="header-content">
+      <p class="header-eyebrow"
+         data-en="Hogwarts · Department of Magical Jurisprudence"
+         data-ta="ஹாக்வார்ட்ஸ் · மாயச் சட்ட துறை">
+         Hogwarts · Department of Magical Jurisprudence
+      </p>
+      <div class="skull-divider">NLP BASED</div>
+      <h1 class="site-title">
+        <span data-en="Lex" data-ta="லெக்ஸ்">AI</span><span class="lightning"> ⚡ </span><span data-en="Magica" data-ta="மாஜிக்கா">DOCUMENT SIMPLIFIER</span>
+      </h1>
+      <p class="site-subtitle"
+         data-en="The Forbidden Archive of Legal Illumination"
+         data-ta="சட்ட விளக்கத்தின் தடைசெய்யப்பட்ட காப்பகம்">
+         AI AND NLP BASED LEGAL DOCUMENT SIMPLIFIER
+      </p>
+      <div class="header-ornament">
+        <span class="orn-gem">✦</span>
+        <span class="orn-line"></span>
+        <span class="orn-rune">ᛗ</span>
+        <span class="orn-line"></span>
+        <span class="orn-rune">ᚨ</span>
+        <span class="orn-line"></span>
+        <span class="orn-rune">ᚷ</span>
+        <span class="orn-line"></span>
+        <span class="orn-gem">✦</span>
+      </div>
+      <p class="header-quote">
+        <em data-en='"Alohomora — that which is sealed shall be unsealed."'
+            data-ta='"அலோஹோமோரா — மூடப்பட்டது திறக்கப்படும்."'>
+          "Alohomora — that which is sealed shall be unsealed."
+        </em>
+      </p>
+    </div>
+  </header>
+
+  <!-- ══ UPLOAD ══ -->
+  <section class="upload-section">
+    <div class="section-title-wrap">
+      <span class="section-rule"></span>
+      <h2 class="section-title"
+          data-en="📜 Submit Your Parchment"
+          data-ta="📜 உங்கள் ஆவணத்தை சமர்ப்பிக்கவும்">
+          📜 Submit Your DOCUMENT
+      </h2>
+      <span class="section-rule"></span>
+    </div>
+    <div class="scroll-outer" id="uploadScroll">
+      <div class="scroll-rod"></div>
+      <div class="scroll-parchment">
+        <div class="sigil-wrap">
+          <div class="sigil-ring r1"></div>
+          <div class="sigil-ring r2"></div>
+          <span class="sigil-icon">⚗️</span>
+        </div>
+        <h3 class="parchment-title"
+            data-en="Present Your Document"
+            data-ta="உங்கள் ஆவணத்தை முன்வையுங்கள்">
+            Present Your Document
+        </h3>
+        <p class="parchment-desc"
+           data-en="Surrender your legal parchment to the enchanted archive.<br>The ancient magic shall decode its hidden meaning."
+           data-ta="உங்கள் சட்ட ஆவணத்தை மந்திர காப்பகத்தில் சமர்ப்பிக்கவும்.<br>பழங்கால மாயம் அதன் மறைந்த பொருளை வெளிப்படுத்தும்.">
+           Surrender your document to the enchanted archive.<br>The magic shall decode its hidden meaning.
+        </p>
+        <input type="file" id="fileInput" accept=".pdf,.json" hidden />
+        <button class="btn-primary" onclick="document.getElementById('fileInput').click()">
+          <span class="btn-shine"></span>
+          <span data-en=" Choose Parchment" data-ta="🪄 ஆவணம் தேர்வு செய்க">🪄 Choose Parchment</span>
+        </button>
+        <div class="divider">
+          <span class="div-line"></span>
+          <span class="div-text" data-en="or" data-ta="அல்லது">or</span>
+          <span class="div-line"></span>
+        </div>
+        <button class="btn-secondary" onclick="loadSampleData()">
+          <span data-en=" Cast the Sample Spell" data-ta="✨ மாதிரி மந்திரம் செய்க">✨ Cast the Sample Spell</span>
+        </button>
+        <p class="parchment-note"
+           data-en="Upload final_analysis.json or a PDF legal document"
+           data-ta="final_analysis.json அல்லது PDF சட்ட ஆவணத்தை பதிவேற்றவும்">
+           Upload <code>pdf or json</code> files in English language
+        </p>
+      </div>
+      <div class="scroll-rod"></div>
+    </div>
+  </section>
+
+  <!-- ══ LOADER ══ -->
+  <div class="spell-loader" id="spellLoader" style="display:none">
+    <div class="loader-orb">
+      <span class="orb-icon">🔮</span>
+      <div class="orb-ring r1"></div>
+      <div class="orb-ring r2"></div>
+      <div class="orb-ring r3"></div>
+    </div>
+    <p class="loader-title"
+       data-en="Casting Simplification Charm..."
+       data-ta="எளிமையாக்கல் மந்திரம் செய்கிறது...">
+       Casting Simplification Charm...
+    </p>
+    <div class="loader-runes">
+      <span>ᚠ</span><span>ᚢ</span><span>ᚦ</span><span>ᚨ</span><span>ᚱ</span><span>ᚲ</span>
+    </div>
+    <p class="loader-sub"
+       data-en="The ancient scrolls are being decoded..."
+       data-ta="பழங்கால சுருட்டுகள் புரிவிக்கப்படுகின்றன...">
+       The ancient scrolls are being decoded...
+    </p>
+  </div>
+
+  <!-- ══ SUMMARY ══ -->
+  <section class="summary-section" id="summarySection" style="display:none">
+    <div class="section-title-wrap">
+      <span class="section-rule"></span>
+      <h2 class="section-title"
+          data-en="⚗️ Arcane Assessment"
+          data-ta="⚗️ மாய மதிப்பீடு">
+          ⚗️ Arcane Assessment
+      </h2>
+      <span class="section-rule"></span>
+    </div>
+    <div class="house-grid">
+      <div class="house-card card-total">
+        <div class="card-glow"></div>
+        <span class="card-sigil">📜</span>
+        <span class="card-count" id="totalCount">0</span>
+        <span class="card-name" data-en="Total Scrolls" data-ta="மொத்த சுருட்டுகள்">Total Scrolls</span>
+        <span class="card-house" data-en="All Clauses" data-ta="அனைத்து விதிகள்">All Clauses</span>
+      </div>
+      <div class="house-card card-gryffindor">
+        <div class="card-glow"></div>
+        <span class="card-sigil">🦁</span>
+        <span class="card-count" id="highCount">0</span>
+        <span class="card-name" data-en="High Risk" data-ta="அதிக ஆபத்து">High Risk</span>
+        <span class="card-house" data-en="Dark Magic Detected" data-ta="கரும் மாயம் கண்டறியப்பட்டது">Dark Magic Detected</span>
+      </div>
+      <div class="house-card card-hufflepuff">
+        <div class="card-glow"></div>
+        <span class="card-sigil">🦡</span>
+        <span class="card-count" id="medCount">0</span>
+        <span class="card-name" data-en="Medium Risk" data-ta="நடுத்தர ஆபத்து">Medium Risk</span>
+        <span class="card-house" data-en="Grey Magic Detected" data-ta="சாம்பல் மாயம் கண்டறியப்பட்டது">Grey Magic Detected</span>
+      </div>
+      <div class="house-card card-slytherin">
+        <div class="card-glow"></div>
+        <span class="card-sigil">🐍</span>
+        <span class="card-count" id="lowCount">0</span>
+        <span class="card-name" data-en="Low Risk" data-ta="குறைந்த ஆபத்து">Low Risk</span>
+        <span class="card-house" data-en="Light Magic Detected" data-ta="ஒளி மாயம் கண்டறியப்பட்டது">Light Magic Detected</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ FILTERS ══ -->
+  <section class="filter-section" id="filterBar" style="display:none">
+    <div class="filter-inner">
+      <span class="filter-label"
+            data-en="🔍 Filter by Dark Arts:"
+            data-ta="🔍 கரும் கலைகளால் வடிகட்டவும்:">
+            🔍 Filter by Dark Arts:
+      </span>
+      <div class="filter-buttons">
+        <button class="filter-btn active" onclick="filterClauses('all',this)"
+                data-en="📜 All Scrolls" data-ta="📜 அனைத்தும்">📜 All Scrolls</button>
+        <button class="filter-btn danger"  onclick="filterClauses('HIGH',this)"
+                data-en="💀 Dark Magic" data-ta="💀 கரும் மாயம்">💀 Dark Magic</button>
+        <button class="filter-btn warning" onclick="filterClauses('MEDIUM',this)"
+                data-en="⚠️ Grey Magic" data-ta="⚠️ சாம்பல் மாயம்">⚠️ Grey Magic</button>
+        <button class="filter-btn safe"    onclick="filterClauses('LOW',this)"
+                data-en="🌿 Light Magic" data-ta="🌿 ஒளி மாயம்">🌿 Light Magic</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ RESULTS ══ -->
+  <section class="results-section" id="resultsSection"></section>
+
+  <!-- ══ FOOTER ══ -->
+  <footer class="site-footer">
+    <div class="footer-rule">
+      <span class="orn-line long"></span><span>⚡</span><span class="orn-line long"></span>
+    </div>
+    <p class="footer-text"
+       data-en="Lex Magica · Hogwarts Department of Magical Jurisprudence · Est. 993 A.D."
+       data-ta="லெக்ஸ் மாஜிக்கா · ஹாக்வார்ட்ஸ் மாயச் சட்ட துறை · நிறுவப்பட்டது 993 கி.பி.">
+       made by S.Rohith RA2212704010017 for NLP 
+    </p>
+    <p class="footer-sub"
+       data-en="Neither the Ministry of Magic nor Gringotts Bank are responsible for legal outcomes."
+       data-ta="மாய அமைச்சகமோ கிரிங்காட்ஸ் வங்கியோ சட்ட முடிவுகளுக்கு பொறுப்பல்ல.">
+       Neither the Ministry of Magic nor Gringotts Bank are responsible for legal outcomes.
+    </p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

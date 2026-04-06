@@ -1,0 +1,85 @@
+[
+    {
+        "clause_number": 1,
+        "clause_type": "General",
+        "original": "This Agreement (\"Agreement\") is entered into as of the date last signed below\n(\"Effective Date\") by and between ABC Corporation, a Delaware corporation\n(\"Company\"), and the individual or entity identified below (\"Client\").",
+        "simplified": "this Agreement (\"Agreement\") is entered into as of the date last signed below (\"Effective Date\") by and between ABC Corporation, a Delaware corporation (\"Company\"), and the individual or entity identified under (\"Client\").",
+        "risk_level": "\u26aa NO RISK DETECTED",
+        "risk_details": {},
+        "ai_label": "standard clause",
+        "ai_confidence": 33.6
+    },
+    {
+        "clause_number": 2,
+        "clause_type": "Services",
+        "original": "1. SERVICES. Company shall provide Client with software development services\nas agreed by both parties upon in writing. Company reserves the right to modify,\nsuspend, or discontinue any aspect of the services at its own judgment\nwithout prior notice or liability to Client.",
+        "simplified": "Company shall provide Client with software development services as agreed by both parties upon in writing . Company reserves the right to modify, suspend, or discontinue any aspect of the services at its own judgment without prior notice or liability to Client.",
+        "risk_level": "\ud83d\udd34 HIGH RISK",
+        "risk_details": {
+            "\ud83d\udd34 HIGH RISK": [
+                "without prior notice"
+            ],
+            "\ud83d\udfe1 MEDIUM RISK": [
+                "reserves the right"
+            ],
+            "\ud83d\udfe2 LOW RISK": [
+                "both parties",
+                "prior notice"
+            ]
+        },
+        "ai_label": "fair to both parties",
+        "ai_confidence": 46.6
+    },
+    {
+        "clause_number": 3,
+        "clause_type": "Payment",
+        "original": "2. PAYMENT. Client shall send payment payment in full within thirty (30) days of\ninvoice date. In the event of non-payment, Company reserves the right to\ncharge interest at a rate of 1.5  per month on outstanding balances.",
+        "simplified": "Client shall send payment payment in full within thirty (30) days of invoice date . Company reserves the right to charge interest at a rate of 1.5 per month on outstanding balances.",
+        "risk_level": "\ud83d\udfe1 MEDIUM RISK",
+        "risk_details": {
+            "\ud83d\udfe1 MEDIUM RISK": [
+                "reserves the right"
+            ]
+        },
+        "ai_label": "fair to both parties",
+        "ai_confidence": 32.8
+    },
+    {
+        "clause_number": 4,
+        "clause_type": "Confidentiality",
+        "original": "3. CONFIDENTIALITY. Each party agrees to hold in strict confidence all\nConfidential Information received from the other party and shall not disclose\nsuch information to any third party without permission in writing beforehand.",
+        "simplified": "each party agrees to hold in strict confidence all Confidential Information received from the other party .",
+        "risk_level": "\u26aa NO RISK DETECTED",
+        "risk_details": {},
+        "ai_label": "fair to both parties",
+        "ai_confidence": 55.1
+    },
+    {
+        "clause_number": 5,
+        "clause_type": "Termination",
+        "original": "4. TERMINATION. Either party may terminate this Agreement upon thirty (30)\ndays written notice. Upon termination, Client shall immediately stop use of\nall Company materials and return or destroy all confidential information.",
+        "simplified": "either party may terminate this Agreement upon thirty (30) days written notice . Client shall immediately stop use of all Company materials and return or destroy all confidential information.",
+        "risk_level": "\ud83d\udfe1 MEDIUM RISK",
+        "risk_details": {
+            "\ud83d\udfe1 MEDIUM RISK": [
+                "may terminate"
+            ]
+        },
+        "ai_label": "potentially harmful",
+        "ai_confidence": 59.4
+    },
+    {
+        "clause_number": 6,
+        "clause_type": "Liability",
+        "original": "5. LIMITATION OF LIABILITY. In no event shall Company be liable for any\nindirect, incidental, special, or consequential damages arising out of or\nrelated to this Agreement, even if advised of the possibility of such damages.",
+        "simplified": "Company shall not be liable for any indirect, incidental, special, or consequential damages arising out of or related to this Agreement .",
+        "risk_level": "\ud83d\udd34 HIGH RISK",
+        "risk_details": {
+            "\ud83d\udd34 HIGH RISK": [
+                "no event shall"
+            ]
+        },
+        "ai_label": "potentially harmful",
+        "ai_confidence": 39.9
+    }
+]
